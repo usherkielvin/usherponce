@@ -13,22 +13,36 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const title = `${site.name} — Software Engineer`;
+const title = `${site.name} — ${site.role}`;
 const description =
-  "Building enterprise web systems, operational platforms, and software products. Based in Taguig, PH.";
+  "Software Engineer and Founder of Lamig Technologies, based in the Philippines. Building custom business management systems, mobile applications, and cloud-based software solutions.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title,
   description,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title,
     description,
-    url: site.url,
+    url: `${site.url}/`,
     siteName: site.name,
     type: "website",
+    images: [
+      {
+        url: "/usher-graded.webp",
+        alt: `Portrait of ${site.name}`,
+      },
+    ],
   },
-  twitter: { card: "summary_large_image", title, description },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/usher-graded.webp"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

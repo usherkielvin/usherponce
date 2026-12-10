@@ -1,0 +1,24 @@
+{
+  "name": "usherponce",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "usherponce.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.usherponce.com",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

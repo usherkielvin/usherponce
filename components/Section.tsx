@@ -33,14 +33,68 @@ export function Section({ id, index, title, note, children }: SectionProps) {
   );
 }
 
-type RowProps = { period: string; title: string; org: string };
+type RowProps = {
+  period: string;
+  title: string;
+  org: string;
+  orgHref?: string;
+  summary?: string;
+  highlights?: string[];
+};
 
-export function TimelineRow({ period, title, org }: RowProps) {
+export function TimelineRow({
+  period,
+  title,
+  org,
+  orgHref,
+  summary,
+  highlights,
+}: RowProps) {
   return (
-    <li className="grid gap-1 border-b border-line py-6 first:pt-0 sm:grid-cols-[1fr_1fr_auto] sm:items-baseline sm:gap-8">
-      <p className="text-lg font-medium text-white">{title}</p>
-      <p className="text-[15px] text-muted">{org}</p>
-      <p className="font-mono text-xs text-faint">{period}</p>
+    <li className="border-b border-line py-8 first:pt-0 last:border-b-0 last:pb-0">
+      <div className="grid gap-1 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-8">
+        <div>
+          <h3 className="text-lg font-medium text-white">{title}</h3>
+          <p className="mt-1 text-[15px] text-muted">
+            {orgHref ? (
+              <a
+                href={orgHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors"
+              >
+                {org} <span aria-hidden>↗</span>
+              </a>
+            ) : (
+              org
+            )}
+          </p>
+        </div>
+        <p className="font-mono text-xs text-faint">{period}</p>
+      </div>
+
+      {summary && (
+        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-neutral-300">
+          {summary}
+        </p>
+      )}
+
+      {highlights && highlights.length > 0 && (
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          {highlights.map((item) => (
+            <li
+              key={item}
+              className="flex items-start gap-2.5 text-sm leading-relaxed text-muted"
+            >
+              <span
+                aria-hidden
+                className="mt-2 h-1 w-1 shrink-0 rounded-full bg-neutral-600"
+              />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </li>
   );
 }

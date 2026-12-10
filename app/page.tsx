@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Download } from "lucide-react";
 import { Section, TimelineRow } from "@/components/Section";
 import { Sidebar } from "@/components/Sidebar";
 import {
@@ -6,8 +7,9 @@ import {
   experience,
   highlights,
   projects,
+  research,
   site,
-  stack,
+  stackGroups,
 } from "@/content/site";
 
 export default function Home() {
@@ -15,14 +17,21 @@ export default function Home() {
     site.name.split(" ").slice(0, -1).join(" "),
     site.name.split(" ").slice(-1)[0],
   ];
+  const resumeHref =
+    site.resumeHref ??
+    `mailto:${site.email}?subject=${encodeURIComponent("Résumé Request")}`;
+  const isDirectResume = Boolean(site.resumeHref);
 
   return (
-    <div id="top">
+    <div id="top" className="overflow-x-clip">
       <Sidebar />
 
-      <main className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:pl-[calc(15rem+3rem)] lg:pr-12 xl:pr-16">
+      <main
+        id="main-content"
+        className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:pl-[calc(15rem+3rem)] lg:pr-12 xl:pr-16"
+      >
         {/* Hero */}
-        <header className="hero-grid relative isolate flex flex-col pt-16 lg:block pb-14 sm:pt-24 lg:pt-32 lg:pb-20">
+        <header className="hero-grid relative isolate flex flex-col pt-16 pb-14 sm:pt-24 lg:block lg:pt-32 lg:pb-20">
           {/* Portrait: black studio background melts into the page */}
           <div className="portrait-mask relative order-last mx-auto mt-12 aspect-square w-full max-w-md lg:absolute lg:inset-y-0 lg:right-[-2rem] lg:mx-0 lg:mt-0 lg:aspect-auto lg:w-[56%] lg:max-w-none">
             <Image
@@ -53,20 +62,42 @@ export default function Home() {
               ))}
             </div>
 
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-muted">
-              {site.links.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target={link.href.startsWith("http") ? "_blank" : undefined}
-                    rel="noopener noreferrer"
-                    className="hover:text-white transition-colors"
-                  >
-                    {link.label} <span aria-hidden>↗</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-muted">
+                {site.links.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      target={
+                        link.href.startsWith("http") ? "_blank" : undefined
+                      }
+                      rel="noopener noreferrer"
+                      className="hover:text-white transition-colors"
+                    >
+                      {link.label} <span aria-hidden>↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href={resumeHref}
+                download={isDirectResume ? true : undefined}
+                className="inline-flex items-center gap-2 border border-line px-3 py-1.5 font-mono text-xs text-neutral-200 transition-colors hover:border-neutral-600 hover:text-white"
+              >
+                {isDirectResume ? (
+                  <>
+                    <Download className="h-3 w-3 shrink-0" aria-hidden />
+                    <span>download résumé</span>
+                  </>
+                ) : (
+                  <>
+                    <span>résumé on request</span>
+                    <span aria-hidden>↗</span>
+                  </>
+                )}
+              </a>
+            </div>
           </div>
         </header>
 
@@ -89,11 +120,12 @@ export default function Home() {
           ))}
         </ul>
 
+        {/* 01 — Selected Work */}
         <Section
           id="work"
           index="01"
           title="Selected work"
-          note="Systems I designed and built end to end."
+          note="Selected commercial systems, internal platforms, and software products I've worked on."
         >
           <ul className="grid gap-px border border-line bg-line md:grid-cols-2">
             {projects.map((project, i) => (
@@ -101,15 +133,21 @@ export default function Home() {
                 key={project.name}
                 className="group flex flex-col bg-background p-6 transition-colors hover:bg-[#0e0e11] sm:p-8"
               >
-                <div className="flex items-start justify-between">
+                <div className="flex items-start justify-between gap-4">
                   <span className="font-mono text-5xl font-light text-neutral-800 transition-colors group-hover:text-neutral-500">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="font-mono text-xs text-faint">
-                    {project.year}
-                  </span>
+                  <div className="flex flex-col items-end gap-1.5 text-right">
+                    <span className="border border-line px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-neutral-300">
+                      {project.status}
+                    </span>
+                    <span className="font-mono text-[11px] text-faint">
+                      {project.period}
+                    </span>
+                  </div>
                 </div>
-                <h3 className="mt-14 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+
+                <h3 className="mt-12 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                   {project.href ? (
                     <a
                       href={project.href}
@@ -123,28 +161,45 @@ export default function Home() {
                     project.name
                   )}
                 </h3>
+
                 <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-faint">
-                  {project.label}
+                  {project.category}
                 </p>
+
                 <p className="mt-5 text-[15px] leading-relaxed text-muted">
                   {project.summary}
                 </p>
-                <ul className="mt-auto flex flex-wrap gap-1.5 pt-8">
-                  {project.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="border border-line px-2 py-1 font-mono text-[10px] text-muted"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
+
+                {project.planned && (
+                  <p className="mt-4 border-l border-line pl-3 text-xs leading-relaxed text-neutral-400">
+                    {project.planned}
+                  </p>
+                )}
+
+                {project.tags && project.tags.length > 0 && (
+                  <ul className="mt-auto flex flex-wrap gap-1.5 pt-8">
+                    {project.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="border border-line px-2 py-1 font-mono text-[10px] text-muted"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
         </Section>
 
-        <Section id="experience" index="02" title="Experience">
+        {/* 02 — Experience */}
+        <Section
+          id="experience"
+          index="02"
+          title="Experience"
+          note="Commercial client delivery and internal operational engineering."
+        >
           <ul>
             {experience.map((row) => (
               <TimelineRow key={row.org} {...row} />
@@ -152,9 +207,83 @@ export default function Home() {
           </ul>
         </Section>
 
+        {/* 03 — Research & Development */}
+        <Section
+          id="research"
+          index="03"
+          title="Research & development"
+          note="Undergraduate capstone research, separate from commercial and internal systems."
+        >
+          <div className="border border-line bg-background">
+            <div className="p-6 sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="font-mono text-xs uppercase tracking-[0.35em] text-white">
+                  {research.displayName}
+                </p>
+                <span className="border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-neutral-300">
+                  Academic Research · Proposed
+                </span>
+              </div>
+
+              <p className="mt-3 font-mono text-[11px] text-faint">
+                {research.acronym}
+              </p>
+
+              <h3 className="mt-6 text-xl font-semibold leading-snug tracking-tight text-white sm:text-2xl">
+                {research.officialTitle}
+              </h3>
+
+              <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">
+                {research.description}
+              </p>
+            </div>
+
+            <dl className="grid gap-px border-t border-line bg-line sm:grid-cols-3">
+              {[
+                ["Status", research.status],
+                ["Role", research.role],
+                ["Institution", research.institution],
+              ].map(([label, value]) => (
+                <div key={label} className="bg-background p-5 sm:p-6">
+                  <dt className="font-mono text-[10px] uppercase tracking-wider text-faint">
+                    {label}
+                  </dt>
+                  <dd className="mt-2 text-sm leading-relaxed text-neutral-200">
+                    {value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="border-t border-line p-6 sm:p-8">
+              <h4 className="font-mono text-[10px] uppercase tracking-wider text-faint">
+                Proposed research capabilities
+              </h4>
+              <ul className="mt-5 grid gap-px border border-line bg-line sm:grid-cols-2">
+                {research.proposedCapabilities.map((cap, i) => (
+                  <li key={cap.name} className="bg-background p-5">
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="font-mono text-[10px] text-faint">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <p className="text-sm font-medium text-white">
+                        {cap.name}
+                      </p>
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      {cap.detail}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Section>
+
+        {/* 04 — Education */}
         <Section
           id="education"
-          index="03"
+          index="04"
           title="Education"
           note="Formal training behind the systems I build."
         >
@@ -206,22 +335,37 @@ export default function Home() {
           </div>
         </Section>
 
+        {/* 05 — Technical Stack */}
         <Section
           id="stack"
-          index="04"
-          title="Stack"
-          note="What I reach for most days."
+          index="05"
+          title="Technical stack"
+          note="Grouped by capability across web, mobile, and infrastructure."
         >
-          <ul className="grid grid-cols-2 border-l border-t border-line sm:grid-cols-3 xl:grid-cols-4">
-            {stack.map((item, i) => (
+          <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 xl:grid-cols-3">
+            {stackGroups.map((category, i) => (
               <li
-                key={item}
-                className="flex items-baseline gap-3 border-b border-r border-line px-4 py-5 transition-colors hover:bg-[#0e0e11]"
+                key={category.group}
+                className="flex flex-col bg-background p-6 transition-colors hover:bg-[#0e0e11]"
               >
-                <span className="font-mono text-[10px] text-faint">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="text-[15px] text-neutral-200">{item}</span>
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="font-mono text-xs uppercase tracking-wider text-white">
+                    {category.group}
+                  </h3>
+                  <span className="font-mono text-[10px] text-faint">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <ul className="mt-5 flex flex-wrap gap-1.5">
+                  {category.items.map((item) => (
+                    <li
+                      key={item}
+                      className="border border-line px-2.5 py-1 font-mono text-xs text-neutral-300"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
@@ -233,7 +377,10 @@ export default function Home() {
           className="border-t border-line py-20 [container-type:inline-size] lg:py-32"
         >
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-            Have a system to build?
+            {site.contact.heading}
+          </p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-300">
+            {site.contact.copy}
           </p>
           <a
             href={`mailto:${site.email}`}
@@ -249,13 +396,23 @@ export default function Home() {
           </a>
         </section>
 
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-6 font-mono text-xs text-faint">
+        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-line py-6 font-mono text-xs text-faint">
           <span>
-            © {site.year} {site.name}
+            © {site.year} {site.name} · Designed &amp; developed by me.
           </span>
-          <a href="#top" className="hover:text-white transition-colors">
-            back to top <span aria-hidden>↑</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-5">
+            <a
+              href={site.company.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              {site.company.name} <span aria-hidden>↗</span>
+            </a>
+            <a href="#top" className="hover:text-white transition-colors">
+              back to top <span aria-hidden>↑</span>
+            </a>
+          </div>
         </footer>
       </main>
     </div>
