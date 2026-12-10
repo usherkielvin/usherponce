@@ -1,57 +1,41 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
+import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
 });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const title = `${site.name} — ${site.role}`;
-const description =
-  "Software Engineer and Founder of Lamig Technologies, based in the Philippines. Building custom business management systems, mobile applications, and cloud-based software solutions.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title,
-  description,
-  alternates: {
-    canonical: "/",
-  },
+  title: { default: site.name, template: `%s | ${site.shortName}` },
+  description: site.description,
   openGraph: {
-    title,
-    description,
-    url: `${site.url}/`,
+    title: site.name,
+    description: site.description,
     siteName: site.name,
     type: "website",
-    images: [
-      {
-        url: "/usher-graded.webp",
-        alt: `Portrait of ${site.name}`,
-      },
-    ],
+    images: [{ url: site.portrait, alt: `Portrait of ${site.name}` }],
   },
   twitter: {
     card: "summary_large_image",
-    title,
-    description,
-    images: ["/usher-graded.webp"],
+    images: [site.portrait],
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-    >
-      <body className="min-h-screen">{children}</body>
+    <html lang="en" className={geist.variable}>
+      <body>
+        <SiteHeader />
+        {children}
+        <footer className="shell site-footer">
+          <p>© {site.year} {site.shortName}</p>
+        </footer>
+      </body>
     </html>
   );
 }

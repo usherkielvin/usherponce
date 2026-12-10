@@ -1,79 +1,399 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #ededed;
-  --line: #1c1c1f;
-  --muted: #8b8b93;
-  --faint: #55555c;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-line: var(--line);
-  --color-muted: var(--muted);
-  --color-faint: var(--faint);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  color-scheme: light;
+  --background: #faf9f6;
+  --foreground: #202520;
+  --muted: #555e56;
+  --line: #dedfd7;
+  --accent: #34594d;
+  --accent-soft: #e9eee8;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
 }
 
 html {
-  color-scheme: dark;
   scroll-behavior: smooth;
-  scroll-padding-top: 2rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-geist), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 ::selection {
-  background: #2a2a2e;
-  color: #fff;
+  background: var(--accent-soft);
+  color: var(--foreground);
 }
 
 :focus-visible {
-  outline: 1px solid #ededed;
-  outline-offset: 3px;
-  border-radius: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
-/* Dot grid that fades out toward the left and bottom of the hero */
-.hero-grid::before {
-  content: "";
+a {
+  text-underline-offset: 0.24em;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  font-weight: 550;
+}
+
+h1 {
+  font-size: clamp(2rem, 4.4vw, 3.375rem);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.45rem, 2.6vw, 1.8rem);
+  letter-spacing: -0.022em;
+}
+
+h3 {
+  font-size: 1.16rem;
+  letter-spacing: -0.012em;
+}
+
+.shell {
+  width: min(100% - var(--gutter) * 2, 66rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--background);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 4.25rem;
+}
+
+.site-name {
+  font-weight: 600;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-nav a:hover {
+  color: var(--foreground);
+}
+
+.menu-toggle {
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 0.35rem;
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background: var(--accent-soft);
+}
+
+.skip-link {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(#26262b 1px, transparent 1px);
-  background-size: 16px 16px;
-  mask-image: radial-gradient(ellipse 45% 70% at 18% 35%, #000 0%, transparent 100%);
+  left: var(--gutter);
+  top: 0.5rem;
+  z-index: 11;
+  padding: 0.5rem 0.75rem;
+  background: var(--foreground);
+  color: var(--background);
+  clip-path: inset(50%);
 }
 
-/* Portrait: usher-graded.webp already has its studio black re-graded to the
-   page colour, so the mask only has to soften the outer edges. */
-.portrait-mask {
-  -webkit-mask-image: radial-gradient(
-    ellipse 68% 72% at 50% 42%,
-    #000 58%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 68% 72% at 50% 42%,
-    #000 58%,
-    transparent 100%
-  );
+.skip-link:focus {
+  clip-path: none;
 }
 
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px #6b6b73;
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.93fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 5.5rem);
+  padding-block: clamp(3.75rem, 7vw, 5.75rem);
+}
+
+.hero-portrait {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  width: 100%;
+  max-width: 19rem;
+  height: auto;
+  justify-self: center;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.hero-copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.hero h1 {
+  margin-block: 0.65rem 1.4rem;
+}
+
+.hero-copy > p {
+  max-width: 43ch;
+  margin-top: 0.85rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.65;
+}
+
+.hero-copy strong {
+  color: var(--foreground);
+  font-weight: 550;
+}
+
+.location, .project-status {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.location, .profile-links a, .contact-link {
+  color: var(--accent);
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  margin-top: 1.6rem;
+  font-size: 0.9rem;
+}
+
+.profile-links a {
+  display: inline-block;
+  padding-block: 0.35rem;
+}
+
+.profile-links span, .contact-link span, .experience-list span {
+  color: var(--muted);
+}
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.2fr);
+  gap: 1.5rem clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(2.5rem, 6vw, 4.25rem);
+}
+
+.project-list > li + li {
+  margin-top: 1.35rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.35rem;
+}
+
+.project-link {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.project-link:hover {
+  text-decoration: none;
+}
+
+.project-link:hover h3 {
+  text-decoration: underline;
+}
+
+.project-link p, .experience-list p, .supporting-text, .stack-list dd {
+  margin-top: 0.35rem;
+  color: var(--muted);
+}
+
+.project-link svg {
+  flex: none;
+  margin-top: 0.1rem;
+  color: var(--muted);
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.project-link:hover svg {
+  transform: translate(2px, -2px);
+  color: var(--foreground);
+}
+
+.experience-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 1.5rem;
+}
+
+.experience-list > li + li {
+  margin-top: 1.5rem;
+}
+
+.experience-list > li > p {
+  font-size: 0.9rem;
+}
+
+.stack-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.stack-list > div {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 0.75rem;
+}
+
+.stack-list dd {
+  margin-top: 0;
+}
+
+.contact-link {
+  display: inline-block;
+  margin-top: 0.65rem;
+  overflow-wrap: anywhere;
+}
+
+.detail-page {
+  max-width: 43rem;
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 7vw, 5.5rem);
+}
+
+.back-link {
+  display: inline-flex;
+  gap: 0.5rem;
+  margin-bottom: 2.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.detail-page h1 {
+  text-wrap: wrap;
+}
+
+.detail-page .project-status {
+  margin-top: 0.65rem;
+}
+
+.detail-overview {
+  margin-top: 1.4rem;
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+.detail-section {
+  border-top: 1px solid var(--line);
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+}
+
+.detail-section ul, .detail-section p {
+  margin-top: 0.8rem;
+  color: var(--muted);
+}
+
+.detail-section ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.detail-section li + li {
+  margin-top: 0.4rem;
+}
+
+.site-footer {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (width < 50rem) {
+  .menu-toggle {
+    display: grid;
+  }
+
+  .site-nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    gap: 0;
+    padding: 0.5rem var(--gutter);
+    background: var(--background);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-nav[data-open="false"] {
+    display: none;
+  }
+
+  .site-nav a {
+    padding-block: 0.65rem;
+  }
+
+  .site-nav a + a {
+    border-top: 1px solid var(--line);
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.65rem;
+    padding-block: 2rem 3rem;
+  }
+
+  .hero-portrait, .hero-copy {
+    grid-area: auto;
+  }
+
+  .hero-portrait {
+    max-width: 14rem;
+  }
+
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .experience-list > li {
+    display: block;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .project-link svg {
+    transition: none;
+  }
+
+  .project-link:hover svg {
+    transform: none;
   }
 }
