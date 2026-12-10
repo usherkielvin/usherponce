@@ -4,20 +4,23 @@ import { ProjectLink } from "@/components/ProjectLink";
 import { Section } from "@/components/Section";
 import { education, experience, projects, research, site, stackGroups } from "@/content/site";
 
-const shareTitle = `${site.name} — Software Engineer`;
+const shareTitle = `${site.shortName} — Software Engineer`;
+const shareDescription =
+  "I build web and mobile apps, explore new technologies, and turn ideas into useful software.";
 const shareImage = {
   url: "/usher-ponce-social.png",
   width: 1200,
   height: 630,
-  alt: `Black-and-white portrait of ${site.name}, software engineer`,
+  alt: `Black-and-white portrait of ${site.shortName}, software engineer`,
 };
 
 export const metadata: Metadata = {
+  title: { absolute: shareTitle },
   alternates: { canonical: "/" },
   openGraph: {
     title: shareTitle,
-    description: site.description,
-    siteName: site.name,
+    description: shareDescription,
+    siteName: site.shortName,
     url: "/",
     type: "website",
     images: [shareImage],
@@ -25,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: shareTitle,
-    description: site.description,
+    description: shareDescription,
     images: [shareImage],
   },
 };
@@ -47,7 +50,7 @@ export default function Home() {
         />
         <div className="hero-copy">
           <div className="location">Based in the {site.location}</div>
-          <h1>{site.name}</h1>
+          <h1>{site.shortName}</h1>
           <p>{site.description}</p>
           <p>
             Right now I’m building internal tools at <strong>ASHCOL</strong> and
