@@ -19,12 +19,12 @@ export function Sidebar() {
       {/* Mobile top bar */}
       <header className="lg:hidden sticky top-0 z-20 border-b border-line bg-background/90 backdrop-blur">
         <div className="flex items-center justify-between gap-4 px-4 py-3">
-          <a href="#top" className="shrink-0 font-mono text-sm text-white">
+          <a href="#top" className="shrink-0 font-mono text-xs sm:text-sm text-white">
             {site.shortName}
           </a>
           <nav
             aria-label="Primary"
-            className="flex items-center gap-4 overflow-x-auto font-mono text-xs text-muted"
+            className="flex items-center gap-3.5 overflow-x-auto font-mono text-[11px] sm:text-xs text-muted [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {nav.map((item) => (
               <a

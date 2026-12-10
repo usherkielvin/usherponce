@@ -31,39 +31,41 @@ export default function Home() {
         className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:pl-[calc(15rem+3rem)] lg:pr-12 xl:pr-16"
       >
         {/* Hero */}
-        <header className="hero-grid relative isolate flex flex-col pt-16 pb-14 sm:pt-24 lg:block lg:pt-32 lg:pb-20">
-          {/* Portrait: black studio background melts into the page */}
-          <div className="portrait-mask relative order-last mx-auto mt-12 aspect-square w-full max-w-md lg:absolute lg:inset-y-0 lg:right-[-2rem] lg:mx-0 lg:mt-0 lg:aspect-auto lg:w-[56%] lg:max-w-none">
-            <Image
-              src="/usher-graded.webp"
-              alt={`Portrait of ${site.name}`}
-              fill
-              priority
-              quality={92}
-              sizes="(min-width: 1024px) 640px, 90vw"
-              className="object-cover object-[50%_15%]"
-            />
-          </div>
+        <header className="hero-grid relative isolate pt-10 pb-12 sm:pt-16 sm:pb-16 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-28 lg:pb-20">
+          <div className="relative z-10 lg:col-span-7">
+            {/* Compact avatar + identity row on mobile/tablet */}
+            <div className="flex items-center gap-4 lg:block">
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-line bg-background sm:h-20 sm:w-20 lg:hidden">
+                <Image
+                  src="/usher-graded.webp"
+                  alt={`Portrait of ${site.name}`}
+                  fill
+                  priority
+                  sizes="80px"
+                  className="object-cover object-[50%_18%]"
+                />
+              </div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted sm:text-xs sm:tracking-[0.2em]">
+                {site.role} <span className="text-faint">/</span>{" "}
+                {site.location}
+              </p>
+            </div>
 
-          <div className="relative z-10 lg:max-w-[55%]">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-              {site.role} <span className="text-faint">/</span> {site.location}
-            </p>
-            <h1 className="mt-6 text-[clamp(2.75rem,11vw,4.5rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-white lg:text-[clamp(3.5rem,6vw,7rem)]">
+            <h1 className="mt-6 text-[clamp(2.5rem,11vw,4.5rem)] font-semibold leading-[0.94] tracking-[-0.045em] text-white lg:text-[clamp(3.5rem,5.5vw,6.25rem)]">
               {firstNames}
               <br />
               <span className="text-outline">{lastName}</span>
               <span className="text-white">.</span>
             </h1>
 
-            <div className="mt-10 max-w-md space-y-4 text-lg leading-relaxed text-neutral-300">
+            <div className="mt-7 max-w-lg space-y-4 text-base leading-relaxed text-neutral-300 sm:mt-9 sm:text-lg">
               {site.bio.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-muted">
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-8">
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-muted sm:gap-x-6">
                 {site.links.map((link) => (
                   <li key={link.label}>
                     <a
@@ -98,6 +100,18 @@ export default function Home() {
                 )}
               </a>
             </div>
+          </div>
+
+          {/* Desktop portrait: dedicated column, studio black melts into page */}
+          <div className="portrait-mask relative hidden aspect-[4/5] w-full max-w-[440px] lg:col-span-5 lg:ml-auto lg:block">
+            <Image
+              src="/usher-graded.webp"
+              alt={`Portrait of ${site.name}`}
+              fill
+              priority
+              sizes="(min-width: 1024px) 440px, 80px"
+              className="object-cover object-[50%_18%]"
+            />
           </div>
         </header>
 
