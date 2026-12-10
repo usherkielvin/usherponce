@@ -6,7 +6,7 @@ import { education, experience, projects, research, site, stackGroups } from "@/
 
 const shareTitle = "Usher Kielvin Ponce — Software Engineer";
 const shareDescription =
-  "I'm Usher Kielvin Ponce, a software engineer and founder of Lamig Technologies based in the Philippines. I build web apps, mobile apps, and business systems.";
+  "I'm a software engineer and founder of Lamig Technologies based in the Philippines. I build web and mobile applications and develop business software.";
 const shareImage = {
   url: "https://usherponce.com/og-image.png",
   width: 1200,
