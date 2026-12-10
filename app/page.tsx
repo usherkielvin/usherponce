@@ -4,18 +4,18 @@ import { ProjectLink } from "@/components/ProjectLink";
 import { Section } from "@/components/Section";
 import { education, experience, projects, research, site, stackGroups } from "@/content/site";
 
-const shareTitle = `${site.shortName} — Software Engineer`;
+const shareTitle = `${site.name} — Software Engineer`;
 const shareDescription =
   "I build web and mobile apps, explore new technologies, and turn ideas into useful software.";
 const shareImage = {
-  url: "/usher-ponce-social.png",
+  url: "/usher-ponce-social.png?v=2",
   width: 1200,
   height: 630,
-  alt: `Black-and-white portrait of ${site.shortName}, software engineer`,
+  alt: `Portfolio banner for ${site.name}, software engineer`,
 };
 
 export const metadata: Metadata = {
-  title: { absolute: shareTitle },
+  title: { absolute: `${site.shortName} — Software Engineer` },
   alternates: { canonical: "/" },
   openGraph: {
     title: shareTitle,
