@@ -4,24 +4,25 @@ import { ProjectLink } from "@/components/ProjectLink";
 import { Section } from "@/components/Section";
 import { education, experience, projects, research, site, stackGroups } from "@/content/site";
 
-const shareTitle = `${site.name} — Software Engineer`;
+const shareTitle = "Usher Ponce — Software Engineer";
 const shareDescription =
-  "I build web and mobile apps, explore new technologies, and turn ideas into useful software.";
+  "I'm Usher Ponce, a software engineer and founder of Lamig Technologies based in the Philippines. I build web apps, mobile apps, and business systems.";
 const shareImage = {
-  url: "/usher-ponce-social.png?v=2",
+  url: "https://usherponce.com/og-image.png",
   width: 1200,
   height: 630,
   alt: `Portfolio banner for ${site.name}, software engineer`,
 };
 
 export const metadata: Metadata = {
-  title: { absolute: `${site.shortName} — Software Engineer` },
-  alternates: { canonical: "/" },
+  title: { absolute: shareTitle },
+  description: shareDescription,
+  alternates: { canonical: "https://usherponce.com/" },
   openGraph: {
     title: shareTitle,
     description: shareDescription,
     siteName: site.shortName,
-    url: "/",
+    url: "https://usherponce.com/",
     type: "website",
     images: [shareImage],
   },
