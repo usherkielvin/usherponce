@@ -3,12 +3,9 @@ export const site = {
   shortName: "Usher Ponce",
   url: "https://usherponce.com",
   email: "usherponce@gmail.com",
-  location: "Philippines",
   year: 2026,
   portrait: "/usher-portrait.webp",
   description: "I build web apps, mobile apps, and tools that make everyday work a little easier.",
-  // Set to "/resume.pdf" when the public copy is available.
-  resumeHref: undefined as string | undefined,
   links: [
     { label: "GitHub", href: "https://github.com/usherponce" },
     { label: "LinkedIn", href: "https://linkedin.com/in/usher-kielvin-ponce" },
@@ -45,11 +42,11 @@ export const projects: Project[] = [
   },
   {
     slug: "ashcol-central",
-    name: "ASHCOL Central",
+    name: "ASHCOL",
     summary: "Internal tools for tracking service tickets, scheduling crews, and coordinating jobs across branches.",
     status: "Ongoing development",
     overview:
-      "ASHCOL Central is the web app I work on for ASHCOL’s office and branch teams. It gives them a shared place to follow service requests from the first ticket through scheduling and dispatch.",
+      "I work on this web app for ASHCOL’s office and branch teams. It gives them a shared place to follow service requests from the first ticket through scheduling and dispatch.",
     details: {
       heading: "What it does",
       items: [

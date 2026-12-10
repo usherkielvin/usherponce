@@ -34,23 +34,20 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const resumeHref =
-    site.resumeHref ?? `mailto:${site.email}?subject=${encodeURIComponent("Résumé request")}`;
-
   return (
     <main id="main-content" className="shell" tabIndex={-1}>
       <header className="hero">
         <Image
-          src={site.portrait}
+          src="/usher-portrait-transparent.webp"
           alt={`Portrait of ${site.name}`}
-          width={1120}
-          height={1120}
+          width={768}
+          height={768}
           preload
           className="hero-portrait"
         />
         <div className="hero-copy">
-          <div className="location">Based in the {site.location}</div>
-          <h1>{site.shortName}</h1>
+          <h1>{site.name}</h1>
+          <p className="hero-role">Software Engineer &amp; Founder</p>
           <p>{site.description}</p>
           <p>
             Right now I’m building internal tools at <strong>ASHCOL</strong> and
@@ -63,11 +60,6 @@ export default function Home() {
                 <a href={href}>{label} <span aria-hidden>↗</span></a>
               </li>
             ))}
-            <li>
-              <a href={resumeHref} download={site.resumeHref ? true : undefined}>
-                {site.resumeHref ? "Résumé" : "Request résumé"} <span aria-hidden>↗</span>
-              </a>
-            </li>
           </ul>
         </div>
       </header>
