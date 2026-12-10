@@ -4,9 +4,9 @@ import { ProjectLink } from "@/components/ProjectLink";
 import { Section } from "@/components/Section";
 import { education, experience, projects, research, site, stackGroups } from "@/content/site";
 
-const shareTitle = "Usher Ponce — Software Engineer";
+const shareTitle = "Usher Kielvin Ponce — Software Engineer";
 const shareDescription =
-  "I'm Usher Ponce, a software engineer and founder of Lamig Technologies based in the Philippines. I build web apps, mobile apps, and business systems.";
+  "I'm Usher Kielvin Ponce, a software engineer and founder of Lamig Technologies based in the Philippines. I build web apps, mobile apps, and business systems.";
 const shareImage = {
   url: "https://usherponce.com/og-image.png",
   width: 1200,
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: shareTitle,
     description: shareDescription,
-    siteName: site.shortName,
+    siteName: site.name,
     url: "https://usherponce.com/",
     type: "website",
     images: [shareImage],
