@@ -37,17 +37,20 @@ export default function Home() {
   return (
     <main id="main-content" className="shell" tabIndex={-1}>
       <header className="hero">
-        <Image
-          src="/usher-portrait-transparent.webp"
-          alt={`Portrait of ${site.name}`}
-          width={768}
-          height={768}
-          preload
-          className="hero-portrait"
-        />
-        <div className="hero-copy">
+        <div className="hero-heading">
           <h1>{site.name}</h1>
           <p className="hero-role">Software Engineer &amp; Founder</p>
+        </div>
+        <div className="hero-portrait">
+          <Image
+            src="/usher-portrait-transparent.webp"
+            alt={`Portrait of ${site.name}`}
+            width={768}
+            height={768}
+            preload
+          />
+        </div>
+        <div className="hero-copy">
           <p>{site.description}</p>
           <p>
             Right now I’m building internal tools at <strong>ASHCOL</strong> and
@@ -66,14 +69,14 @@ export default function Home() {
 
       <Section id="work" title="Selected work">
         <ul className="project-list">
-          {projects.map((project) => (
+          {projects.filter(({ featured }) => featured).map((project) => (
             <li key={project.slug}>
-              <ProjectLink
-                {...project}
-                status={project.status === "In development" ? project.status : undefined}
-              />
+              <ProjectLink slug={project.slug} name={project.name} summary={project.summary} />
             </li>
           ))}
+          <li id="research" tabIndex={-1}>
+            <ProjectLink slug={research.slug} name={research.name} summary={research.summary} />
+          </li>
         </ul>
       </Section>
 
@@ -89,10 +92,6 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </Section>
-
-      <Section id="research" title="Research">
-        <ProjectLink {...research} />
       </Section>
 
       <Section id="education" title="Education">

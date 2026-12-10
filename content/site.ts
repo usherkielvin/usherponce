@@ -7,8 +7,8 @@ export const site = {
   portrait: "/usher-portrait.webp",
   description: "I build web apps, mobile apps, and tools that make everyday work a little easier.",
   links: [
-    { label: "GitHub", href: "https://github.com/usherponce" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/usher-kielvin-ponce" },
+    { label: "GitHub", href: "https://github.com/usherkielvin" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/usherponce" },
     { label: "Email", href: "mailto:usherponce@gmail.com" },
   ],
 };
@@ -18,6 +18,7 @@ type Project = {
   name: string;
   summary: string;
   status: string;
+  featured?: boolean;
   overview: string;
   details: { heading: string; items: string[] };
   tools?: string[];
@@ -27,8 +28,9 @@ export const projects: Project[] = [
   {
     slug: "arch-air",
     name: "ARCH-AIR",
-    summary: "A management system for an air-conditioning company, from the first quote to the installation.",
+    summary: "Business management software for air-conditioning services.",
     status: "In development",
+    featured: true,
     overview:
       "I’m building ARCH-AIR through Lamig Technologies to bring customer records, quotations, and installation projects together. A project can include several units, with a separate job for each unit.",
     details: {
@@ -43,8 +45,9 @@ export const projects: Project[] = [
   {
     slug: "ashcol-central",
     name: "ASHCOL",
-    summary: "Internal tools for tracking service tickets, scheduling crews, and coordinating jobs across branches.",
+    summary: "Internal systems for operations and field service.",
     status: "Ongoing development",
+    featured: true,
     overview:
       "I work on this web app for ASHCOL’s office and branch teams. It gives them a shared place to follow service requests from the first ticket through scheduling and dispatch.",
     details: {
@@ -96,7 +99,7 @@ export const research: Project = {
   name: "AURORA",
   status: "Ongoing undergraduate research",
   summary:
-    "Our capstone explores predictive dispatch and augmented reality for air-conditioning installations.",
+    "Undergraduate research on predictive dispatch and AR-assisted installation planning.",
   overview:
     "My team at National University – MOA is exploring how predictive dispatch and augmented reality could help ASHCOL plan field service calls and installations. I coordinate the project with Team Polaris.",
   details: {
